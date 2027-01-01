@@ -3,101 +3,133 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Captcha — What's My Location</title>
-  <meta name="description" content="Custom captcha for whatsmylocation.xyz.ci.">
+  <title>Captcha v2 — What's My Location</title>
+  <meta name="description" content="Custom copy/paste-friendly SVG captcha protecting What's My Location authentication.">
   <meta name="theme-color" content="#0f172a">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2714%27 fill=%27%230f172a%27/%3E%3Cpath d=%27M16 29s-8-8.5-8-14a8 8 0 1 1 16 0c0 5.5-8 14-8 14z%27 fill=%27%23fff%27 fill-opacity=%27.28%27 stroke=%27%23fff%27 stroke-width=%271.5%27/%3E%3Ccircle cx=%2716%27 cy=%2713%27 r=%275%27 fill=%27none%27 stroke=%27%23fff%27 stroke-width=%272%27/%3E%3Ccircle cx=%2716%27 cy=%2713%27 r=%272.2%27 fill=%27%23fff%27/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%230f172a'/%3E%3Cpath d='M16 29s-8-8.5-8-14a8 8 0 1 1 16 0c0 5.5-8 14-8 14z' fill='%23fff' fill-opacity='.28' stroke='%23fff' stroke-width='1.5'/%3E%3Ccircle cx='16' cy='13' r='5' fill='none' stroke='%23fff' stroke-width='2'/%3E%3Ccircle cx='16' cy='13' r='2.2' fill='%23fff'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
-    :root{--ink:#0f172a;--muted:hsl(215,25%,32%);--line:#e6e8ec;--paper:#fbfbfa;}
-    *{box-sizing:border-box} body{margin:0;font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.7;-webkit-font-smoothing:antialiased}
-    .bg{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 60% 50% at 80% 0%, #e8eef6 0%, transparent 70%), radial-gradient(ellipse 40% 40% at 10% 80%, #eef2ea 0%, transparent 70%), #fbfbfa;}
-    .wrap{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:0 32px 64px}
-    .nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px;padding:24px 0;margin-bottom:18px}
-    .brand{display:inline-flex;align-items:flex-start;gap:2px;text-decoration:none;color:var(--ink);font-family:'Instrument Serif',serif;font-size:30px;line-height:1;letter-spacing:-0.02em;justify-self:start}
-    .brand sup{font-family:'Inter',sans-serif;font-size:10px;font-weight:500;margin-top:6px;margin-left:4px;color:#64748b}
-    .nav-links{display:flex;gap:40px;justify-content:center;align-items:center}
-    .nav-links a{font-size:14px;font-weight:500;color:var(--ink);text-decoration:none;opacity:.78;transition:opacity .2s}.nav-links a:hover{opacity:1}
-    .nav-right{display:flex;justify-content:flex-end}
-    .pill{display:inline-flex;align-items:center;justify-content:center;border-radius:9999px;background:#000;color:#fff;text-decoration:none;font-family:'Inter',sans-serif;font-size:14px;font-weight:500;padding:10px 24px;border:1px solid #000;cursor:pointer;transition:transform .2s ease}.pill:hover{transform:scale(1.03)}
-    .pill.outline{background:transparent;color:var(--ink);border-color:#d6dbe3}.pill.outline:hover{background:#fff;transform:none}
-    .eyebrow{font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:#64748b;margin:0 0 16px}
-    h1{font-family:'Instrument Serif',serif;font-weight:400;font-size:80px;line-height:0.95;letter-spacing:-2.46px;margin:0 0 16px;color:var(--ink)} h1 em{font-style:italic}
-    .lead{font-size:18px;line-height:1.625;color:var(--muted);max-width:670px;margin:0 0 24px}
-    .card{background:rgba(255,255,255,.78);border:1px solid var(--line);border-radius:24px;padding:32px;backdrop-filter:blur(8px);box-shadow:0 10px 32px rgba(15,23,42,.04);max-width:760px}
-    .demo{margin-top:10px;padding:22px;background:#f7f9fa;border:1px solid #e6e8ec;border-radius:16px}
-    .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
-    .box{width:240px;height:78px;border:1px solid #d8dde5;border-radius:14px;overflow:hidden;background:#fff;display:flex;align-items:center;justify-content:center}
-    input{padding:14px 16px;border-radius:14px;border:1px solid #d8dde5;font:inherit;font-size:15px;min-width:200px;outline:none}
-    input:focus{border-color:#94a3b8;box-shadow:0 0 0 4px rgba(15,23,42,.04)}
-    .msg{margin-top:10px;font-size:14px;color:#64748b}
-    footer{margin-top:30px;padding-top:20px;border-top:1px solid #e5e7eb;font-size:13px;color:#64748b;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-    footer a{color:#475569;text-decoration:none;margin-left:14px}
-    .fade-rise{opacity:0;transform:translateY(24px);animation:fadeRise .8s ease-out forwards}.d1{animation-delay:.1s}.d2{animation-delay:.2s}.d3{animation-delay:.3s}
-    @keyframes fadeRise{to{opacity:1;transform:translateY(0)}}
-    @media(max-width:980px){.nav{grid-template-columns:1fr;gap:16px}.nav-links{display:none}h1{font-size:56px}}
-    @media(max-width:640px){.wrap{padding:0 20px 56px}h1{font-size:48px;letter-spacing:-1.4px}.card{padding:22px}}
+    :root { --ink:#0f172a; --muted:hsl(215,25%,32%); --basis:hsl(201,100%,13%); --paper:#fbfbfa; --line:#e4e7ec; }
+    *, *::before, *::after { box-sizing:border-box; }
+    body { margin:0; font-family:'Inter',system-ui,sans-serif; color:var(--ink); background:var(--paper); line-height:1.65; -webkit-font-smoothing:antialiased; }
+    .ambient { position:fixed; inset:0; z-index:0; pointer-events:none; background:radial-gradient(ellipse 60% 45% at 85% 0%,#e4edf7 0%,transparent 70%),radial-gradient(ellipse 40% 40% at 8% 85%,#edf1ea 0%,transparent 70%),var(--paper); }
+    .wrap { position:relative; z-index:1; max-width:1180px; margin:0 auto; padding:0 32px 72px; }
+    .site-nav { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:24px; padding:24px 0; }
+    .brand { justify-self:start; display:inline-flex; align-items:flex-start; text-decoration:none; color:var(--ink); font-family:'Instrument Serif',serif; font-size:30px; line-height:1; letter-spacing:-0.02em; white-space:nowrap; }
+    .brand sup { font-family:'Inter',sans-serif; font-size:11px; font-weight:500; margin-left:3px; margin-top:2px; opacity:.72; }
+    .nav-center { display:flex; gap:40px; justify-content:center; align-items:center; }
+    .nav-center a { font-size:14px; font-weight:500; color:var(--ink); text-decoration:none; opacity:.82; }
+    .nav-center a:hover { opacity:1; }
+    .nav-right { justify-self:end; }
+    .pill { display:inline-flex; align-items:center; justify-content:center; gap:8px; border-radius:9999px; background:#000; color:#fff; text-decoration:none; font-family:'Inter',sans-serif; font-size:14px; font-weight:500; padding:10px 24px; border:1px solid #000; cursor:pointer; transition:transform 200ms ease-in-out; }
+    .pill:hover { transform:scale(1.03); }
+    .pill.ghost { background:#fff; color:var(--ink); border-color:#d5dae2; }
+    .pill.sm { padding:8px 16px; font-size:13px; }
+    .rainbow-spinner { width:24px; height:24px; border-radius:50%; background:conic-gradient(from 0deg,#ef4444,#f97316,#eab308,#22c55e,#06b6d4,#3b82f6,#8b5cf6,#ec4899,#ef4444); -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 0); mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 0); animation:wmlSpin .8s linear infinite; display:inline-block; }
+    @keyframes wmlSpin { to { transform:rotate(360deg); } }
+    .eyebrow { font-size:12px; font-weight:500; letter-spacing:.12em; text-transform:uppercase; color:#64748b; margin:26px 0 14px; }
+    h1 { font-family:'Instrument Serif',serif; font-weight:400; font-size:80px; line-height:0.95; letter-spacing:-2.46px; margin:0 0 16px; }
+    h1 em { font-style:normal; color:var(--basis); border-bottom:2px solid rgba(15,23,42,0.22); padding-bottom:2px; }
+    .lead { font-size:18px; color:var(--muted); max-width:670px; margin:0 0 28px; }
+    .grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:22px; }
+    .card { background:rgba(255,255,255,0.88); border:1px solid var(--line); border-radius:24px; padding:30px; backdrop-filter:blur(10px); box-shadow:0 12px 36px rgba(15,23,42,0.04); }
+    .demo { padding:22px; background:#f8fafc; border:1px solid var(--line); border-radius:18px; }
+    .row { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:12px; }
+    .box { width:240px; height:78px; border:1px solid #d5dae2; border-radius:12px; overflow:hidden; background:#fff; display:flex; align-items:center; justify-content:center; }
+    .input { flex:1; min-width:190px; padding:12px 15px; border-radius:12px; border:1px solid #d5dae2; font:inherit; font-size:15px; outline:none; }
+    .input:focus { border-color:var(--ink); }
+    .msg { margin-top:8px; font-size:14px; color:var(--muted); }
+    footer { margin-top:42px; padding-top:20px; border-top:1px solid var(--line); font-size:13px; color:#64748b; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+    footer a { color:#475569; text-decoration:none; margin-left:16px; font-weight:500; }
+    .fade-rise { opacity:0; transform:translateY(24px); animation:fadeRise .8s ease-out forwards; }
+    .d1 { animation-delay:.2s; } .d2 { animation-delay:.4s; }
+    @keyframes fadeRise { to { opacity:1; transform:translateY(0); } }
+    @media(max-width:860px){ .grid{grid-template-columns:1fr;} .site-nav{grid-template-columns:1fr auto;} .nav-center{display:none;} h1{font-size:56px;letter-spacing:-1.6px;} }
+    @media(max-width:600px){ .wrap{padding:0 20px 56px;} h1{font-size:48px;letter-spacing:-1.4px;} }
   </style>
 </head>
 <body>
-  <div class="bg"></div>
+  <div class="ambient"></div>
   <div class="wrap">
-    <nav class="nav fade-rise">
-      <a class="brand" href="https://whatsmylocation.xyz.ci/">what's my location<sup>®</sup></a>
-      <div class="nav-links"><a href="https://whatsmylocation.xyz.ci/">Home</a><a href="https://docs.whatsmylocation.xyz.ci/">API Docs</a><a href="https://status.whatsmylocation.xyz.ci/">Status</a></div>
-      <div class="nav-right"><a class="pill" href="https://dash.whatsmylocation.xyz.ci/">Dashboard</a></div>
-    </nav>
-    <p class="eyebrow fade-rise d1">Security</p>
-    <h1 class="fade-rise d2">Captcha.</h1>
-    <p class="lead fade-rise d3">A custom captcha protects signup and login. It’s designed to be easy to type/paste, but hard for bots to guess.</p>
+    <header class="site-nav">
+      <a class="brand" href="https://whatsmylocation.xyz.ci/">what's my location<sup>&reg;</sup></a>
+      <nav class="nav-center" aria-label="Primary">
+        <a href="https://whatsmylocation.xyz.ci/">Home</a>
+        <a href="https://docs.whatsmylocation.xyz.ci/">API Docs</a>
+        <a href="https://status.whatsmylocation.xyz.ci/">Status</a>
+        <a href="https://dash.whatsmylocation.xyz.ci/">Dashboard</a>
+      </nav>
+      <div class="nav-right"><a class="pill" href="https://auth.whatsmylocation.xyz.ci/login">Log in</a></div>
+    </header>
 
-    <main class="card fade-rise d3">
-      <p style="margin:0 0 10px;font-weight:500;color:#0f172a;font-size:15px;">Live demo</p>
-      <div class="demo">
-        <div class="row">
-          <div class="box" id="captchaBox"></div>
-          <button class="pill outline" id="refreshBtn" type="button">Refresh</button>
+    <p class="eyebrow fade-rise">Security</p>
+    <h1 class="fade-rise">Captcha <em>v2.</em></h1>
+    <p class="lead fade-rise d1">A custom, zero-tracker SVG challenge generated on Cloudflare Workers and verified once in KV — copy/paste-friendly input for humans, hard for automated OCR.</p>
+
+    <div class="grid fade-rise d2">
+      <section class="card">
+        <h2 style="font-family:'Instrument Serif',serif;font-weight:400;font-size:34px;margin:0 0 12px;">Try a live challenge</h2>
+        <div class="demo">
+          <div class="row">
+            <div class="box" id="captchaBox"><span class="rainbow-spinner"></span></div>
+            <button class="pill ghost sm" id="refreshBtn" type="button">Refresh</button>
+          </div>
+          <div class="row">
+            <input class="input" id="answer" type="text" placeholder="Type or paste the code" autocomplete="off">
+            <button class="pill sm" id="checkBtn" type="button">Check</button>
+          </div>
+          <div class="msg" id="msg">Local preview — signup &amp; login verify against Worker KV.</div>
         </div>
-        <div class="row">
-          <input id="answer" type="text" placeholder="Enter the code" autocomplete="off">
-          <button class="pill" id="checkBtn" type="button">Check</button>
-        </div>
-        <div class="msg" id="msg">Solve the captcha to test it.</div>
-      </div>
-    </main>
+      </section>
+
+      <section class="card">
+        <h2 style="font-family:'Instrument Serif',serif;font-weight:400;font-size:34px;margin:0 0 12px;">How it works</h2>
+        <ul style="padding-left:18px;margin:0;color:var(--muted);font-size:15px;display:grid;gap:10px;">
+          <li><strong>One-time use:</strong> Each challenge is deleted from KV on first verification attempt to block replay attacks.</li>
+          <li><strong>Short expiry:</strong> Challenges expire automatically after 5 minutes.</li>
+          <li><strong>Rate-limited:</strong> Protected against flooding per client IP.</li>
+          <li><strong>No third-party scripts:</strong> Zero external tracking cookies or ad-tech widgets.</li>
+          <li><strong>Timing-safe comparison:</strong> Verified server-side using constant-time equality.</li>
+        </ul>
+      </section>
+    </div>
+
     <footer>
       <div>&copy; 2027 whatsmylocation.xyz.ci</div>
       <div><a href="https://privacy.whatsmylocation.xyz.ci/">Privacy</a><a href="https://terms.whatsmylocation.xyz.ci/">Terms</a></div>
     </footer>
   </div>
+
   <script>
-    (function(){
+    (function () {
       var answer = '';
       var box = document.getElementById('captchaBox');
       var msg = document.getElementById('msg');
       function make() {
-        var chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789', text='';
-        for(var i=0;i<6;i++) text+=chars[Math.floor(Math.random()*chars.length)];
-        var w=240,h=78,out='',lines='',dots='',bars='';
-        for(var i=0;i<text.length;i++){var x=24+i*32+(Math.random()*8-4),y=44+(Math.random()*10-5),rot=(Math.random()*42-21).toFixed(1);var size=(30+Math.random()*8).toFixed(1);var colors=['#0f172a','#334155','#475569','#1e293b','#0f766e'];out+='<text x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" fill="'+colors[i%colors.length]+'" font-size="'+size+'" font-family="Georgia,serif" font-weight="700" transform="rotate('+rot+' '+x.toFixed(1)+' '+y.toFixed(1)+')">'+text[i]+'</text>';}
-        for(var i=0;i<9;i++){lines+='<path d="M '+(Math.random()*w).toFixed(1)+' '+(Math.random()*h).toFixed(1)+' Q '+(Math.random()*w).toFixed(1)+' '+(Math.random()*h).toFixed(1)+' '+(Math.random()*w).toFixed(1)+' '+(Math.random()*h).toFixed(1)+'" stroke="#cbd5e1" stroke-width="'+(1+Math.random()*1.5).toFixed(1)+'" fill="none"/>';} 
-        for(var i=0;i<70;i++){dots+='<circle cx="'+(Math.random()*w).toFixed(1)+'" cy="'+(Math.random()*h).toFixed(1)+'" r="'+(0.6+Math.random()*1.8).toFixed(1)+'" fill="#d7dde5" opacity="0.6"/>';}
-        for(var i=0;i<3;i++){bars+='<rect x="'+(Math.random()*w).toFixed(1)+'" y="'+(Math.random()*h).toFixed(1)+'" width="'+(30+Math.random()*90).toFixed(1)+'" height="'+(1+Math.random()*2).toFixed(1)+'" fill="#cbd5e1" opacity="0.45"/>';} 
+        var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', text = '';
+        for (var i = 0; i < 6; i++) text += chars[Math.floor(Math.random() * chars.length)];
+        var w = 240, h = 78, out = '', lines = '', dots = '';
+        var colors = ['#0f172a', '#1e293b', '#334155', '#0c4a6e'];
+        for (var j = 0; j < text.length; j++) {
+          var x = 22 + j * 33 + (Math.random() * 8 - 4), y = 46 + (Math.random() * 10 - 5), rot = (Math.random() * 38 - 19).toFixed(1);
+          out += '<text x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" fill="' + colors[j % colors.length] + '" font-size="' + (30 + Math.random() * 8).toFixed(1) + '" font-family="Georgia,serif" font-weight="700" transform="rotate(' + rot + ' ' + x.toFixed(1) + ' ' + y.toFixed(1) + ')">' + text[j] + '</text>';
+        }
+        for (var k = 0; k < 9; k++) lines += '<path d="M ' + (Math.random() * w).toFixed(1) + ' ' + (Math.random() * h).toFixed(1) + ' Q ' + (Math.random() * w).toFixed(1) + ' ' + (Math.random() * h).toFixed(1) + ' ' + (Math.random() * w).toFixed(1) + ' ' + (Math.random() * h).toFixed(1) + '" stroke="#cbd5e1" stroke-width="1.4" fill="none"/>';
+        for (var m = 0; m < 65; m++) dots += '<circle cx="' + (Math.random() * w).toFixed(1) + '" cy="' + (Math.random() * h).toFixed(1) + '" r="1.3" fill="#cbd5e1" opacity="0.6"/>';
         answer = text;
-        box.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'"><rect width="100%" height="100%" rx="10" fill="#f8fafc"/>'+dots+bars+lines+'<g>'+out+'</g></svg>';
-        msg.textContent = 'Solve the captcha to test it.'; msg.style.color = '#64748b';
+        box.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + ' ' + h + '"><defs><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="1" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="1.3"/></filter></defs><rect width="100%" height="100%" rx="12" fill="#f8fafc"/>' + dots + lines + '<g filter="url(#n)">' + out + '</g></svg>';
         document.getElementById('answer').value = '';
       }
-      document.getElementById('refreshBtn').addEventListener('click', make);
-      document.getElementById('checkBtn').addEventListener('click', function(){
+      document.getElementById('refreshBtn').addEventListener('click', function () { make(); msg.textContent = 'New challenge ready.'; msg.style.color = 'var(--muted)'; });
+      document.getElementById('checkBtn').addEventListener('click', function () {
         var v = (document.getElementById('answer').value || '').trim().toUpperCase();
-        if (!v) { msg.textContent = 'Enter the code first.'; msg.style.color = '#b04a4a'; return; }
-        if (v === answer.toUpperCase()) { msg.textContent = 'Correct.'; msg.style.color = '#2a6e57'; }
-        else { msg.textContent = 'Incorrect, try again.'; msg.style.color = '#b04a4a'; make(); }
+        if (!v) { msg.textContent = 'Enter the code first.'; msg.style.color = '#b91c1c'; return; }
+        if (v === answer.toUpperCase()) { msg.textContent = 'Verified! Matches the challenge.'; msg.style.color = '#15803d'; }
+        else { msg.textContent = 'Incorrect — generated a fresh challenge.'; msg.style.color = '#b91c1c'; make(); }
       });
-      document.getElementById('answer').addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); document.getElementById('checkBtn').click(); } });
+      document.getElementById('answer').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); document.getElementById('checkBtn').click(); } });
       make();
     })();
   </script>
