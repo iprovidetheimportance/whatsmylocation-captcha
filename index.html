@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Captcha — What's My Location</title>
-  <meta name="description" content="Simple captcha service for whatsmylocation.xyz.ci.">
+  <meta name="description" content="Custom captcha for whatsmylocation.xyz.ci.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
@@ -27,9 +27,6 @@
     .btn{appearance:none;border:none;background:var(--teal);color:#fff;font:inherit;font-size:0.86rem;font-weight:700;padding:11px 16px;border-radius:10px;cursor:pointer}
     .btn.alt{background:#fff;color:#2f4a4d;border:1px solid #d7e2e0}
     .msg{margin-top:10px;font-size:0.86rem;color:#5f7478}
-    code{background:#f3f7f7;padding:2px 6px;border-radius:5px;font-size:0.84em}
-    .code{background:#132a2e;color:#d9eeeb;border-radius:12px;padding:16px 18px;overflow:auto;margin-top:16px}
-    .code pre{margin:0;font-family:ui-monospace,monospace;font-size:0.78rem;line-height:1.75;white-space:pre-wrap}
     footer{margin-top:24px;padding-top:18px;border-top:1px solid #dfe7e6;font-size:0.8rem;color:#708486;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     footer a{color:#527275;text-decoration:none;margin-left:12px}
   </style>
@@ -43,12 +40,12 @@
     <main class="card">
       <p class="eyebrow">Security</p>
       <h1>Captcha</h1>
-      <p>A lightweight custom captcha used to protect signup and login on whatsmylocation.xyz.ci.</p>
+      <p>Custom captcha used to protect signup and login on whatsmylocation.xyz.ci. It loads instantly and works without any local server.</p>
 
       <div class="demo">
         <p style="margin:0 0 10px;font-weight:700;color:#2f4a4d;font-size:0.9rem;">Live demo</p>
         <div class="row">
-          <div class="box" id="captchaBox">Loading...</div>
+          <div class="box" id="captchaBox"></div>
           <button class="btn alt" id="refreshBtn" type="button">Refresh</button>
         </div>
         <div class="row">
@@ -57,12 +54,6 @@
         </div>
         <div class="msg" id="msg">Solve the captcha to test it.</div>
       </div>
-
-      <div class="code"><pre>GET /api/v1/captcha/challenge
-→ { "success": true, "captcha": { "id": "...", "svg": "...", "expires_at": "..." } }
-
-Submit with signup/login as:
-{ "captcha_id": "...", "captcha_answer": "..." }</pre></div>
     </main>
     <footer>
       <div>&copy; 2027 whatsmylocation.xyz.ci</div>
@@ -71,26 +62,30 @@ Submit with signup/login as:
   </div>
   <script>
     (function(){
-      var currentId = '';
+      var answer = '';
       var box = document.getElementById('captchaBox');
       var msg = document.getElementById('msg');
-      function load(){
-        box.innerHTML = '<span style="color:#7a8e90;font-size:0.82rem;">Loading...</span>';
-        fetch('/api/v1/captcha/challenge', {cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
-          if(d && d.success && d.captcha){ currentId = d.captcha.id; box.innerHTML = d.captcha.svg; msg.textContent = 'Solve the captcha to test it.'; msg.style.color='#5f7478'; }
-          else { box.textContent = 'Failed to load'; }
-        }).catch(function(){ box.textContent = 'Failed to load'; msg.textContent = 'Could not load captcha (API server must be running).'; msg.style.color='#a94444'; });
+      function make() {
+        var chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789', text='';
+        for(var i=0;i<6;i++) text+=chars[Math.floor(Math.random()*chars.length)];
+        var w=220,h=72,out='',lines='',dots='';
+        for(var i=0;i<text.length;i++){var x=22+i*30+(Math.random()*6-3),y=42+(Math.random()*8-4),rot=(Math.random()*30-15).toFixed(1);var colors=['#0f766e','#1f5f6a','#355f52','#2a6a62','#4a6f63','#1b7a72'];out+='<text x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" fill="'+colors[i%colors.length]+'" font-size="34" font-family="Georgia,serif" font-weight="700" transform="rotate('+rot+' '+x.toFixed(1)+' '+y.toFixed(1)+')">'+text[i]+'</text>';}
+        for(var i=0;i<6;i++){lines+='<line x1="'+(Math.random()*w).toFixed(1)+'" y1="'+(Math.random()*h).toFixed(1)+'" x2="'+(Math.random()*w).toFixed(1)+'" y2="'+(Math.random()*h).toFixed(1)+'" stroke="#b7d4cf" stroke-width="'+(1+Math.random()*1.2).toFixed(1)+'"/>';}
+        for(var i=0;i<45;i++){dots+='<circle cx="'+(Math.random()*w).toFixed(1)+'" cy="'+(Math.random()*h).toFixed(1)+'" r="'+(0.8+Math.random()*1.3).toFixed(1)+'" fill="#c7d9d6"/>';}
+        answer = text;
+        box.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'"><rect width="100%" height="100%" rx="10" fill="#f3f8f7"/>'+dots+lines+out+'</svg>';
+        msg.textContent = 'Solve the captcha to test it.'; msg.style.color = '#5f7478';
+        document.getElementById('answer').value = '';
       }
-      document.getElementById('refreshBtn').addEventListener('click', load);
+      document.getElementById('refreshBtn').addEventListener('click', make);
       document.getElementById('checkBtn').addEventListener('click', function(){
-        var ans = document.getElementById('answer').value.trim();
-        if(!currentId || !ans){ msg.textContent='Enter the code first.'; msg.style.color='#a94444'; return; }
-        // Demo check by attempting a harmless verify via a dedicated endpoint isn't exposed; just do local UX check by calling challenge+verify flow isn't public.
-        // Instead show that it's a one-time server-verified captcha.
-        msg.textContent = 'Captcha is verified server-side during login/signup (one-time use). Get a fresh one and try it on the login form.';
-        msg.style.color='#2d7a5d';
+        var v = (document.getElementById('answer').value || '').trim().toUpperCase();
+        if (!v) { msg.textContent = 'Enter the code first.'; msg.style.color = '#a94444'; return; }
+        if (v === answer.toUpperCase()) { msg.textContent = 'Correct.'; msg.style.color = '#2d7a5d'; }
+        else { msg.textContent = 'Incorrect, try again.'; msg.style.color = '#a94444'; make(); }
       });
-      load();
+      document.getElementById('answer').addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); document.getElementById('checkBtn').click(); } });
+      make();
     })();
   </script>
 </body>
