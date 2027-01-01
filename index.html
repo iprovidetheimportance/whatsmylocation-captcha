@@ -5,53 +5,64 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Captcha — What's My Location</title>
   <meta name="description" content="Custom captcha for whatsmylocation.xyz.ci.">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2714%27 fill=%27%230f172a%27/%3E%3Cpath d=%27M16 29s-8-8.5-8-14a8 8 0 1 1 16 0c0 5.5-8 14-8 14z%27 fill=%27%23fff%27 fill-opacity=%27.28%27 stroke=%27%23fff%27 stroke-width=%271.5%27/%3E%3Ccircle cx=%2716%27 cy=%2713%27 r=%275%27 fill=%27none%27 stroke=%27%23fff%27 stroke-width=%272%27/%3E%3Ccircle cx=%2716%27 cy=%2713%27 r=%272.2%27 fill=%27%23fff%27/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
-    :root{--ink:#132a2e;--muted:#5f7478;--paper:#f6f8f7;--line:#e3e9e8;--teal:#0f766e;}
-    *{box-sizing:border-box} body{margin:0;font-family:'DM Sans',system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.7}
-    .wrap{max-width:860px;margin:0 auto;padding:28px 20px 64px}
-    .top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px;flex-wrap:wrap}
-    .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.2rem}
-    .logo{width:38px;height:38px;background:var(--teal);border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff}
-    .brand span{color:var(--teal)} .links{display:flex;gap:14px;font-size:0.88rem;font-weight:600}.links a{color:#527275;text-decoration:none}
-    .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:30px;box-shadow:0 8px 28px rgba(19,42,46,.05)}
-    .eyebrow{font-size:0.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin:0 0 10px}
-    h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(1.8rem,4vw,2.6rem);margin:0 0 10px;letter-spacing:-0.02em}
-    p{color:#556b6e;margin:0 0 14px}
-    .demo{margin-top:20px;padding:20px;background:#f7fafa;border:1px solid #e6ecec;border-radius:14px}
-    .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
-    .box{width:220px;height:72px;border:1px solid #d5e2e0;border-radius:10px;overflow:hidden;background:#fff;display:flex;align-items:center;justify-content:center}
-    input{padding:12px 14px;border-radius:10px;border:1px solid #d5e2e0;font:inherit;font-size:0.92rem;min-width:180px}
-    .btn{appearance:none;border:none;background:var(--teal);color:#fff;font:inherit;font-size:0.86rem;font-weight:700;padding:11px 16px;border-radius:10px;cursor:pointer}
-    .btn.alt{background:#fff;color:#2f4a4d;border:1px solid #d7e2e0}
-    .msg{margin-top:10px;font-size:0.86rem;color:#5f7478}
-    footer{margin-top:24px;padding-top:18px;border-top:1px solid #dfe7e6;font-size:0.8rem;color:#708486;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-    footer a{color:#527275;text-decoration:none;margin-left:12px}
+    :root{--ink:#0f172a;--muted:hsl(215,25%,32%);--line:#e6e8ec;--paper:#fbfbfa;}
+    *{box-sizing:border-box} body{margin:0;font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.7;-webkit-font-smoothing:antialiased}
+    .bg{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 60% 50% at 80% 0%, #e8eef6 0%, transparent 70%), radial-gradient(ellipse 40% 40% at 10% 80%, #eef2ea 0%, transparent 70%), #fbfbfa;}
+    .wrap{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:0 32px 64px}
+    .nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px;padding:24px 0;margin-bottom:18px}
+    .brand{display:inline-flex;align-items:flex-start;gap:2px;text-decoration:none;color:var(--ink);font-family:'Instrument Serif',serif;font-size:30px;line-height:1;letter-spacing:-0.02em;justify-self:start}
+    .brand sup{font-family:'Inter',sans-serif;font-size:10px;font-weight:500;margin-top:6px;margin-left:4px;color:#64748b}
+    .nav-links{display:flex;gap:40px;justify-content:center;align-items:center}
+    .nav-links a{font-size:14px;font-weight:500;color:var(--ink);text-decoration:none;opacity:.78;transition:opacity .2s}.nav-links a:hover{opacity:1}
+    .nav-right{display:flex;justify-content:flex-end}
+    .pill{display:inline-flex;align-items:center;justify-content:center;border-radius:9999px;background:#000;color:#fff;text-decoration:none;font-family:'Inter',sans-serif;font-size:14px;font-weight:500;padding:10px 24px;border:1px solid #000;cursor:pointer;transition:transform .2s ease}.pill:hover{transform:scale(1.03)}
+    .pill.outline{background:transparent;color:var(--ink);border-color:#d6dbe3}.pill.outline:hover{background:#fff;transform:none}
+    .eyebrow{font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:#64748b;margin:0 0 16px}
+    h1{font-family:'Instrument Serif',serif;font-weight:400;font-size:80px;line-height:0.95;letter-spacing:-2.46px;margin:0 0 16px;color:var(--ink)} h1 em{font-style:italic}
+    .lead{font-size:18px;line-height:1.625;color:var(--muted);max-width:670px;margin:0 0 24px}
+    .card{background:rgba(255,255,255,.78);border:1px solid var(--line);border-radius:24px;padding:32px;backdrop-filter:blur(8px);box-shadow:0 10px 32px rgba(15,23,42,.04);max-width:760px}
+    .demo{margin-top:10px;padding:22px;background:#f7f9fa;border:1px solid #e6e8ec;border-radius:16px}
+    .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+    .box{width:240px;height:78px;border:1px solid #d8dde5;border-radius:14px;overflow:hidden;background:#fff;display:flex;align-items:center;justify-content:center}
+    input{padding:14px 16px;border-radius:14px;border:1px solid #d8dde5;font:inherit;font-size:15px;min-width:200px;outline:none}
+    input:focus{border-color:#94a3b8;box-shadow:0 0 0 4px rgba(15,23,42,.04)}
+    .msg{margin-top:10px;font-size:14px;color:#64748b}
+    footer{margin-top:30px;padding-top:20px;border-top:1px solid #e5e7eb;font-size:13px;color:#64748b;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    footer a{color:#475569;text-decoration:none;margin-left:14px}
+    .fade-rise{opacity:0;transform:translateY(24px);animation:fadeRise .8s ease-out forwards}.d1{animation-delay:.1s}.d2{animation-delay:.2s}.d3{animation-delay:.3s}
+    @keyframes fadeRise{to{opacity:1;transform:translateY(0)}}
+    @media(max-width:980px){.nav{grid-template-columns:1fr;gap:16px}.nav-links{display:none}h1{font-size:56px}}
+    @media(max-width:640px){.wrap{padding:0 20px 56px}h1{font-size:48px;letter-spacing:-1.4px}.card{padding:22px}}
   </style>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2714%27 fill=%27%230f766e%27/%3E%3Cpath d=%27M16 29s-8-8.5-8-14a8 8 0 1 1 16 0c0 5.5-8 14-8 14z%27 fill=%27%23fff%27 fill-opacity=%27.28%27 stroke=%27%23fff%27 stroke-width=%271.5%27/%3E%3Ccircle cx=%2716%27 cy=%2713%27 r=%275%27 fill=%27none%27 stroke=%27%23fff%27 stroke-width=%272%27/%3E%3Ccircle cx=%2716%27 cy=%2713%27 r=%272.2%27 fill=%27%23fff%27/%3E%3C/svg%3E">
 </head>
 <body>
+  <div class="bg"></div>
   <div class="wrap">
-    <div class="top">
-      <a class="brand" href="https://whatsmylocation.xyz.ci/"><div class="logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.7" fill="currentColor" stroke="none"/></svg></div>what's my <span>location</span></a>
-      <div class="links"><a href="https://whatsmylocation.xyz.ci/">Home</a><a href="https://auth.whatsmylocation.xyz.ci/login">Log in</a><a href="https://docs.whatsmylocation.xyz.ci/">Docs</a></div>
-    </div>
-    <main class="card">
-      <p class="eyebrow">Security</p>
-      <h1>Captcha</h1>
-      <p>Custom captcha used to protect signup and login on whatsmylocation.xyz.ci. It loads instantly and works without any local server.</p>
+    <nav class="nav fade-rise">
+      <a class="brand" href="https://whatsmylocation.xyz.ci/">what's my location<sup>®</sup></a>
+      <div class="nav-links"><a href="https://whatsmylocation.xyz.ci/">Home</a><a href="https://docs.whatsmylocation.xyz.ci/">API Docs</a><a href="https://status.whatsmylocation.xyz.ci/">Status</a></div>
+      <div class="nav-right"><a class="pill" href="https://dash.whatsmylocation.xyz.ci/">Dashboard</a></div>
+    </nav>
+    <p class="eyebrow fade-rise d1">Security</p>
+    <h1 class="fade-rise d2">Captcha.</h1>
+    <p class="lead fade-rise d3">A custom captcha protects signup and login. It’s designed to be easy to type/paste, but hard for bots to guess.</p>
 
+    <main class="card fade-rise d3">
+      <p style="margin:0 0 10px;font-weight:500;color:#0f172a;font-size:15px;">Live demo</p>
       <div class="demo">
-        <p style="margin:0 0 10px;font-weight:700;color:#2f4a4d;font-size:0.9rem;">Live demo</p>
         <div class="row">
           <div class="box" id="captchaBox"></div>
-          <button class="btn alt" id="refreshBtn" type="button">Refresh</button>
+          <button class="pill outline" id="refreshBtn" type="button">Refresh</button>
         </div>
         <div class="row">
           <input id="answer" type="text" placeholder="Enter the code" autocomplete="off">
-          <button class="btn" id="checkBtn" type="button">Check</button>
+          <button class="pill" id="checkBtn" type="button">Check</button>
         </div>
         <div class="msg" id="msg">Solve the captcha to test it.</div>
       </div>
@@ -69,21 +80,22 @@
       function make() {
         var chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789', text='';
         for(var i=0;i<6;i++) text+=chars[Math.floor(Math.random()*chars.length)];
-        var w=220,h=72,out='',lines='',dots='';
-        for(var i=0;i<text.length;i++){var x=22+i*30+(Math.random()*6-3),y=42+(Math.random()*8-4),rot=(Math.random()*30-15).toFixed(1);var colors=['#0f766e','#1f5f6a','#355f52','#2a6a62','#4a6f63','#1b7a72'];out+='<text x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" fill="'+colors[i%colors.length]+'" font-size="34" font-family="Georgia,serif" font-weight="700" transform="rotate('+rot+' '+x.toFixed(1)+' '+y.toFixed(1)+')">'+text[i]+'</text>';}
-        for(var i=0;i<6;i++){lines+='<line x1="'+(Math.random()*w).toFixed(1)+'" y1="'+(Math.random()*h).toFixed(1)+'" x2="'+(Math.random()*w).toFixed(1)+'" y2="'+(Math.random()*h).toFixed(1)+'" stroke="#b7d4cf" stroke-width="'+(1+Math.random()*1.2).toFixed(1)+'"/>';}
-        for(var i=0;i<45;i++){dots+='<circle cx="'+(Math.random()*w).toFixed(1)+'" cy="'+(Math.random()*h).toFixed(1)+'" r="'+(0.8+Math.random()*1.3).toFixed(1)+'" fill="#c7d9d6"/>';}
+        var w=240,h=78,out='',lines='',dots='',bars='';
+        for(var i=0;i<text.length;i++){var x=24+i*32+(Math.random()*8-4),y=44+(Math.random()*10-5),rot=(Math.random()*42-21).toFixed(1);var size=(30+Math.random()*8).toFixed(1);var colors=['#0f172a','#334155','#475569','#1e293b','#0f766e'];out+='<text x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" fill="'+colors[i%colors.length]+'" font-size="'+size+'" font-family="Georgia,serif" font-weight="700" transform="rotate('+rot+' '+x.toFixed(1)+' '+y.toFixed(1)+')">'+text[i]+'</text>';}
+        for(var i=0;i<9;i++){lines+='<path d="M '+(Math.random()*w).toFixed(1)+' '+(Math.random()*h).toFixed(1)+' Q '+(Math.random()*w).toFixed(1)+' '+(Math.random()*h).toFixed(1)+' '+(Math.random()*w).toFixed(1)+' '+(Math.random()*h).toFixed(1)+'" stroke="#cbd5e1" stroke-width="'+(1+Math.random()*1.5).toFixed(1)+'" fill="none"/>';} 
+        for(var i=0;i<70;i++){dots+='<circle cx="'+(Math.random()*w).toFixed(1)+'" cy="'+(Math.random()*h).toFixed(1)+'" r="'+(0.6+Math.random()*1.8).toFixed(1)+'" fill="#d7dde5" opacity="0.6"/>';}
+        for(var i=0;i<3;i++){bars+='<rect x="'+(Math.random()*w).toFixed(1)+'" y="'+(Math.random()*h).toFixed(1)+'" width="'+(30+Math.random()*90).toFixed(1)+'" height="'+(1+Math.random()*2).toFixed(1)+'" fill="#cbd5e1" opacity="0.45"/>';} 
         answer = text;
-        box.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'"><rect width="100%" height="100%" rx="10" fill="#f3f8f7"/>'+dots+lines+out+'</svg>';
-        msg.textContent = 'Solve the captcha to test it.'; msg.style.color = '#5f7478';
+        box.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'"><rect width="100%" height="100%" rx="10" fill="#f8fafc"/>'+dots+bars+lines+'<g>'+out+'</g></svg>';
+        msg.textContent = 'Solve the captcha to test it.'; msg.style.color = '#64748b';
         document.getElementById('answer').value = '';
       }
       document.getElementById('refreshBtn').addEventListener('click', make);
       document.getElementById('checkBtn').addEventListener('click', function(){
         var v = (document.getElementById('answer').value || '').trim().toUpperCase();
-        if (!v) { msg.textContent = 'Enter the code first.'; msg.style.color = '#a94444'; return; }
-        if (v === answer.toUpperCase()) { msg.textContent = 'Correct.'; msg.style.color = '#2d7a5d'; }
-        else { msg.textContent = 'Incorrect, try again.'; msg.style.color = '#a94444'; make(); }
+        if (!v) { msg.textContent = 'Enter the code first.'; msg.style.color = '#b04a4a'; return; }
+        if (v === answer.toUpperCase()) { msg.textContent = 'Correct.'; msg.style.color = '#2a6e57'; }
+        else { msg.textContent = 'Incorrect, try again.'; msg.style.color = '#b04a4a'; make(); }
       });
       document.getElementById('answer').addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); document.getElementById('checkBtn').click(); } });
       make();
