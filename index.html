@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>(function(){try{var t=localStorage.getItem('wml_theme');if(t==='dark'||(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Captcha v2 — What's My Location</title>
@@ -77,6 +78,57 @@
     @keyframes wmlFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
     .float-anim{animation:wmlFloat 4s ease-in-out infinite;}
   </style>
+<style id="wmlToggleCss">
+.theme-toggle{appearance:none;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:9999px;background:rgba(255,255,255,.76);border:1px solid #d5dae2;color:#0f172a;cursor:pointer;transition:transform .2s ease,background .2s ease;flex-shrink:0;backdrop-filter:blur(8px)}
+.theme-toggle:hover{transform:scale(1.06)}
+.theme-toggle svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.theme-toggle .ico-sun{display:none}[data-theme="dark"] .theme-toggle .ico-sun{display:block}[data-theme="dark"] .theme-toggle .ico-moon{display:none}
+</style>
+
+<style id="wmlDarkTheme">
+[data-theme="dark"]{
+  color-scheme:dark;
+  --ink:#f1f5f9;--muted:#94a3b8;--basis:#020617;--paper:#0b1220;
+  --card:rgba(15,23,42,.9);--line:#243247;--black:#fff;--white:#0b1220;
+  --green:#4ade80;--green-bg:rgba(34,197,94,.14);--green-line:rgba(74,222,128,.28);
+  --red:#f87171;--red-bg:rgba(239,68,68,.14);--red-line:rgba(248,113,113,.28);
+  --amber:#fbbf24;--amber-bg:rgba(245,158,11,.14);--amber-line:rgba(251,191,36,.28);
+  --shadow:0 16px 48px rgba(0,0,0,.35);
+}
+[data-theme="dark"] body,[data-theme="dark"] .hero{color:var(--ink)!important;background:var(--paper)!important}
+[data-theme="dark"] .ambient,[data-theme="dark"] body::before{background:radial-gradient(ellipse 60% 45% at 85% 0%,rgba(30,58,138,.32),transparent 70%),radial-gradient(ellipse 40% 40% at 8% 85%,rgba(15,118,110,.18),transparent 70%),#0b1220!important}
+[data-theme="dark"] body::after{display:none!important}
+[data-theme="dark"] .hero-scrim,[data-theme="dark"] .bg-scrim{background:linear-gradient(180deg,rgba(11,18,32,.78) 0%,rgba(11,18,32,.72) 45%,rgba(11,18,32,.94) 100%)!important}
+[data-theme="dark"] .hero-video,[data-theme="dark"] .bg-video{filter:brightness(.52) saturate(.5)!important}
+[data-theme="dark"] .brand,[data-theme="dark"] h1,[data-theme="dark"] h2,[data-theme="dark"] h3,[data-theme="dark"] .section-title,[data-theme="dark"] .card-title,[data-theme="dark"] .metric-big,[data-theme="dark"] .stat-val,[data-theme="dark"] .dist-num,[data-theme="dark"] .credit-badge .cb-val,[data-theme="dark"] .panel h2,[data-theme="dark"] .doc-main h2,[data-theme="dark"] .doc-main h3,[data-theme="dark"] .link-card h3,[data-theme="dark"] .eyebrow,[data-theme="dark"] .hero-h1,[data-theme="dark"] .site-nav .brand{color:#f1f5f9!important}
+[data-theme="dark"] h1 em,[data-theme="dark"] h2 em,[data-theme="dark"] .hero h1 em,[data-theme="dark"] .doc-main h1 em,[data-theme="dark"] h1 em,[data-theme="dark"] .api-section h2 em{color:#e2e8f0!important;border-bottom-color:rgba(226,232,240,.3)!important}
+[data-theme="dark"] .lead,[data-theme="dark"] p,[data-theme="dark"] li,[data-theme="dark"] .sub,[data-theme="dark"] .muted,[data-theme="dark"] .stat-note,[data-theme="dark"] .metric-sub,[data-theme="dark"] .info-label,[data-theme="dark"] .doc-main p,[data-theme="dark"] .doc-main li,[data-theme="dark"] footer,[data-theme="dark"] .hero-sub,[data-theme="dark"] .hero-kicker,[data-theme="dark"] .hero-clock-row,[data-theme="dark"] .hero-meta,[data-theme="dark"] .eyebrow,[data-theme="dark"] .section-head .eyebrow,[data-theme="dark"] .map-label,[data-theme="dark"] .svc-desc,[data-theme="dark"] .uptime-label{color:#94a3b8!important}
+[data-theme="dark"] .eyebrow,[data-theme="dark"] .stat-label,[data-theme="dark"] .credit-badge .cb-label,[data-theme="dark"] .toc-title,[data-theme="dark"] .side-title,[data-theme="dark"] th{color:#94a3b8!important}
+[data-theme="dark"] .card,[data-theme="dark"] .panel,[data-theme="dark"] .stat,[data-theme="dark"] .details-card,[data-theme="dark"] .map-card,[data-theme="dark"] .link-card,[data-theme="dark"] .code-shell,[data-theme="dark"] .captcha-box,[data-theme="dark"] .dist-result,[data-theme="dark"] .demo,[data-theme="dark"] .note,[data-theme="dark"] .privacy-note,[data-theme="dark"] .strength-bar,[data-theme="dark"] .tabs,[data-theme="dark"] .user-chip,[data-theme="dark"] .status-banner,[data-theme="dark"] .sag-badge,[data-theme="dark"] .info-row,[data-theme="dark"] .step,[data-theme="dark"] .tier-progress{background:rgba(15,23,42,.88)!important;border-color:#243247!important;color:#e2e8f0!important}
+[data-theme="dark"] .card:hover,[data-theme="dark"] .link-card:hover{border-color:#3b4b63!important}
+[data-theme="dark"] input,[data-theme="dark"] select,[data-theme="dark"] textarea,[data-theme="dark"] .input,[data-theme="dark"] .ref-input,[data-theme="dark"] .key-create input,[data-theme="dark"] .new-key input{background:#0f172a!important;color:#f1f5f9!important;border-color:#334155!important}
+[data-theme="dark"] input::placeholder,[data-theme="dark"] textarea::placeholder{color:#64748b!important}
+[data-theme="dark"] input:focus,[data-theme="dark"] textarea:focus,[data-theme="dark"] select:focus{border-color:#94a3b8!important;box-shadow:0 0 0 3px rgba(148,163,184,.15)!important}
+[data-theme="dark"] table,[data-theme="dark"] th,[data-theme="dark"] td,[data-theme="dark"] .info-row,[data-theme="dark"] .step{border-color:#243247!important}
+[data-theme="dark"] td,[data-theme="dark"] .info-value,[data-theme="dark"] strong,[data-theme="dark"] .svc-name,[data-theme="dark"] .panel strong{color:#e2e8f0!important}
+[data-theme="dark"] td code,[data-theme="dark"] code,[data-theme="dark"] .tag,[data-theme="dark"] .coord-pill,[data-theme="dark"] .badge.revoked,[data-theme="dark"] .badge:not(.active):not(.dark),[data-theme="dark"] .copy-mini,[data-theme="dark"] .seg{background:#1e293b!important;color:#e2e8f0!important;border-color:#334155!important}
+[data-theme="dark"] .pill,[data-theme="dark"] .btn-primary,[data-theme="dark"] .tab-btn.active,[data-theme="dark"] .seg button.active,[data-theme="dark"] .sidebar a.active,[data-theme="dark"] .badge.dark,[data-theme="dark"] .method.m-post{background:#f8fafc!important;color:#0f172a!important;border-color:#f8fafc!important}
+[data-theme="dark"] .pill.ghost,[data-theme="dark"] .pill.outline,[data-theme="dark"] .pill.danger,[data-theme="dark"] .btn.secondary,[data-theme="dark"] .btn.danger,[data-theme="dark"] .pill-ghost,[data-theme="dark"] .share-btn,[data-theme="dark"] .copy-btn{background:rgba(30,41,59,.8)!important;color:#e2e8f0!important;border-color:#334155!important}
+[data-theme="dark"] .pill.ghost:hover,[data-theme="dark"] .share-btn:hover{background:#f8fafc!important;color:#0f172a!important}
+[data-theme="dark"] .nav-center a,[data-theme="dark"] .nav-text-link,[data-theme="dark"] .nav-link-plain,[data-theme="dark"] .site-nav a:not(.pill),[data-theme="dark"] footer a,[data-theme="dark"] .toc a,[data-theme="dark"] .sidebar a,[data-theme="dark"] .tab-btn,[data-theme="dark"] .seg button,[data-theme="dark"] .links a{color:#cbd5e1!important}
+[data-theme="dark"] .sidebar a.active{color:#0f172a!important}
+[data-theme="dark"] .nav-center a:hover,[data-theme="dark"] .links a:hover,[data-theme="dark"] footer a:hover{color:#fff!important}
+[data-theme="dark"] .code-box,[data-theme="dark"] .base-pill,[data-theme="dark"] .api-section,[data-theme="dark"] .credit-badge{background:#020617!important;color:#e2e8f0!important;border-color:#1e293b!important}
+[data-theme="dark"] .code-box pre,[data-theme="dark"] .base-pill code{color:#e2e8f0!important}
+[data-theme="dark"] .code-top{color:#94a3b8!important;border-color:#1e293b!important}
+[data-theme="dark"] .map-frame{background:#0f172a!important;border-color:#243247!important}
+[data-theme="dark"] .map-overlay,[data-theme="dark"] .toast{background:#020617!important;color:#f1f5f9!important;border-color:#334155!important}
+[data-theme="dark"] .alert,[data-theme="dark"] .msg.err,[data-theme="dark"] .notice.err{background:rgba(239,68,68,.16)!important;color:#fca5a5!important;border-color:rgba(248,113,113,.3)!important}
+[data-theme="dark"] .msg.ok,[data-theme="dark"] .notice.ok{background:rgba(34,197,94,.14)!important;color:#86efac!important;border-color:rgba(74,222,128,.3)!important}
+[data-theme="dark"] .boot-overlay{background:#020617!important}
+[data-theme="dark"] .theme-toggle{color:#e2e8f0!important;background:rgba(30,41,59,.85)!important;border-color:#334155!important}
+</style>
+
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
@@ -175,5 +227,26 @@
       make();
     })();
   </script>
+<script>(function(){
+  var btn=document.getElementById('themeToggle');
+  if(!btn){
+    btn=document.createElement('button');
+    btn.type='button';btn.id='themeToggle';btn.className='theme-toggle';
+    btn.setAttribute('aria-label','Toggle dark mode');
+    btn.title='Toggle dark mode';
+    btn.innerHTML='<svg class="ico-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="ico-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="4.9" y1="4.9" x2="6.3" y2="6.3"/><line x1="17.7" y1="17.7" x2="19.1" y2="19.1"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/><line x1="4.9" y1="19.1" x2="6.3" y2="17.7"/><line x1="17.7" y1="6.3" x2="19.1" y2="4.9"/></svg>';
+    var host=document.querySelector('.nav-right')||document.querySelector('.top-right')||document.querySelector('.site-nav .nav-right');
+    if(host){host.insertBefore(btn,host.firstChild);}
+    else{document.body.appendChild(btn);btn.style.cssText='position:fixed;left:18px;bottom:18px;z-index:999;';}
+  }
+  function sync(){var d=document.documentElement.getAttribute('data-theme')==='dark';btn.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}
+  sync();
+  btn.addEventListener('click',function(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark';
+    if(d){document.documentElement.removeAttribute('data-theme');localStorage.setItem('wml_theme','light');}
+    else{document.documentElement.setAttribute('data-theme','dark');localStorage.setItem('wml_theme','dark');}
+    sync();
+  });
+})();</script>
 </body>
 </html>
