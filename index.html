@@ -41,6 +41,17 @@
     .input { flex:1; min-width:190px; padding:12px 15px; border-radius:12px; border:1px solid #d5dae2; font:inherit; font-size:15px; outline:none; }
     .input:focus { border-color:var(--ink); }
     .msg { margin-top:8px; font-size:14px; color:var(--muted); }
+    .captcha-stage{display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+    .captcha-sweep{position:relative;overflow:hidden;}
+    .captcha-sweep::after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-100%);animation:sheen 3.4s ease-in-out infinite;pointer-events:none;}
+    @keyframes sheen{0%,70%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+    .cap-dots{display:flex;gap:6px;margin-top:10px;}
+    .cap-dots span{width:7px;height:7px;border-radius:50%;background:conic-gradient(#ef4444,#eab308,#22c55e,#06b6d4,#8b5cf6,#ef4444);animation:capPulse 1.2s ease-in-out infinite;opacity:.35;}
+    .cap-dots span:nth-child(2){animation-delay:.15s}.cap-dots span:nth-child(3){animation-delay:.3s}.cap-dots span:nth-child(4){animation-delay:.45s}.cap-dots span:nth-child(5){animation-delay:.6s}
+    @keyframes capPulse{0%,100%{opacity:.25;transform:scale(.85)}50%{opacity:1;transform:scale(1.15)}}
+    .cap-verified{display:inline-flex;align-items:center;gap:6px;font-weight:500;color:#15803d;}
+    .cap-verified svg{width:16px;height:16px;animation:popIn .35s ease-out;}
+    @keyframes popIn{from{transform:scale(.5);opacity:0}to{transform:scale(1);opacity:1}}
     footer { margin-top:42px; padding-top:20px; border-top:1px solid var(--line); font-size:13px; color:#64748b; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; }
     footer a { color:#475569; text-decoration:none; margin-left:16px; font-weight:500; }
     .fade-rise { opacity:0; transform:translateY(24px); animation:fadeRise .8s ease-out forwards; }
@@ -48,6 +59,23 @@
     @keyframes fadeRise { to { opacity:1; transform:translateY(0); } }
     @media(max-width:860px){ .grid{grid-template-columns:1fr;} .site-nav{grid-template-columns:1fr auto;} .nav-center{display:none;} h1{font-size:56px;letter-spacing:-1.6px;} }
     @media(max-width:600px){ .wrap{padding:0 20px 56px;} h1{font-size:48px;letter-spacing:-1.4px;} }
+    /* ===== Editorial custom iconography + micro-interactions ===== */
+    .icon-svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;display:inline-block;flex-shrink:0;}
+    .brand-ico{width:30px;height:30px;border-radius:9px;background:#000;color:#fff;display:inline-flex;align-items:center;justify-content:center;margin-right:10px;flex-shrink:0;}
+    .brand-ico svg{width:17px;height:17px;}
+    .pill:hover .icon-svg{transform:translateX(2px);}
+    .icon-svg{transition:transform .2s ease;}
+    .site-nav .brand,.nav-right .pill{position:relative;}
+    .site-nav .brand::after{content:'';position:absolute;left:0;bottom:-4px;width:0;height:1px;background:#0f172a;transition:width .3s ease;}
+    .site-nav .brand:hover::after{width:100%;}
+    .hero-kicker .dot-live{box-shadow:0 0 0 4px rgba(22,163,74,.18);animation:wmlPulse 2.4s ease-in-out infinite;}
+    .card:hover{border-color:#d7dde5;transform:translateY(-2px);transition:border-color .25s ease,transform .25s ease,box-shadow .25s ease;box-shadow:0 22px 56px rgba(15,23,42,.07),0 2px 8px rgba(15,23,42,.03);}
+    .stat:hover,.metric-card:hover{transform:translateY(-3px);}
+    .rainbow-spinner{filter:drop-shadow(0 0 6px rgba(99,102,241,.28));}
+    .toast{display:flex;align-items:center;gap:9px;}
+    .toast::before{content:'';width:8px;height:8px;border-radius:50%;background:conic-gradient(#ef4444,#eab308,#22c55e,#06b6d4,#8b5cf6,#ef4444);flex-shrink:0;}
+    @keyframes wmlFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+    .float-anim{animation:wmlFloat 4s ease-in-out infinite;}
   </style>
 </head>
 <body>
@@ -73,14 +101,14 @@
         <h2 style="font-family:'Instrument Serif',serif;font-weight:400;font-size:34px;margin:0 0 12px;">Try a live challenge</h2>
         <div class="demo">
           <div class="row">
-            <div class="box" id="captchaBox"><span class="rainbow-spinner"></span></div>
+            <div class="box captcha-sweep" id="captchaBox"><span class="rainbow-spinner"></span></div>
             <button class="pill ghost sm" id="refreshBtn" type="button">Refresh</button>
           </div>
           <div class="row">
             <input class="input" id="answer" type="text" placeholder="Type or paste the code" autocomplete="off">
             <button class="pill sm" id="checkBtn" type="button">Check</button>
           </div>
-          <div class="msg" id="msg">Local preview — signup &amp; login verify against Worker KV.</div>
+          <div class="cap-dots" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div><div class="msg" id="msg">Local preview — signup &amp; login verify against Worker KV.</div>
         </div>
       </section>
 
@@ -126,7 +154,7 @@
       document.getElementById('checkBtn').addEventListener('click', function () {
         var v = (document.getElementById('answer').value || '').trim().toUpperCase();
         if (!v) { msg.textContent = 'Enter the code first.'; msg.style.color = '#b91c1c'; return; }
-        if (v === answer.toUpperCase()) { msg.textContent = 'Verified! Matches the challenge.'; msg.style.color = '#15803d'; }
+        if (v === answer.toUpperCase()) { msg.innerHTML = '<span class="cap-verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Verified! Matches the challenge.</span>'; msg.style.color = '#15803d'; }
         else { msg.textContent = 'Incorrect — generated a fresh challenge.'; msg.style.color = '#b91c1c'; make(); }
       });
       document.getElementById('answer').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); document.getElementById('checkBtn').click(); } });
